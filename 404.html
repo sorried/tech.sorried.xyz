@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - Страница не найдена.</title>
+</head>
+<body>
+    <style>
+        *{
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    :root{
+        --error-start-y: 60vh;
+        --error-final-y: -35vh;
+    }
+    .app{
+        position: relative;
+        height: 100svh;
+        background: #050505;
+        overflow: hidden;
+        font-family: "Montserrat", sans-serif;
+        color: #fff;
+        font-size: clamp(16px, 2.5vw, 18px);
+    }
+    .img{
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        max-width: 1920px;
+        margin: 0 auto;
+        animation: catAnim 1.5s ease forwards;
+    }
+    .img img{
+        display: flex;
+        width: 100%;
+        height: auto;
+        object-fit: cover;
+        transform-origin: center bottom;
+    }
+    @keyframes catAnim {
+        0%{
+            translate: 0 50%;
+        }
+        100%{
+            translate: 0 0;
+        }
+    }
+    .okak{
+        position: absolute;
+        bottom: clamp(40px, 12vh, 150px);
+        left: 50%;
+        translate: -50% 0;
+        font-weight: 900;
+        font-size: clamp(40px, 9vw, 115px);
+    }
+    .error{
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        font-size: clamp(160px, 60vw, 750px);
+        font-weight: 900;
+        transform: translate(-50%, var(--error-start-y));
+        animation: errorAnim 1.5s ease forwards;
+    }
+
+    @keyframes errorAnim {
+        100% {
+            transform: translate(-50%, var(--error-final-y));
+        }
+    }
+
+    @media (max-width: 1024px){
+        :root{
+            --error-start-y: 55vh;
+            --error-final-y: -28vh;
+        }
+        .img img{
+            transform: scale(1.5);
+        }
+        .home-button{
+            font-size: 20px;
+            padding: 12px 24px;
+            bottom: 40px;
+        }
+    }
+
+    @media (max-width: 600px){
+        :root{
+            --error-start-y: 50vh;
+            --error-final-y: -22vh;
+        }
+        .app{
+            font-size: 16px;
+        }
+        .img img{
+            transform: scale(1.8);
+        }
+        .home-button{
+            font-size: 18px;
+            padding: 12px 20px;
+            bottom: 24px;
+        }
+    }
+
+    </style>
+
+     <div class="app">
+        <div class="error">
+            404
+        </div>
+        <div class="img">
+            <img src="https://snowyfl.com/img/cat.png" alt="cat">
+            <h1 class="okak">ОКАК</h1>
+        </div>
+    </div>
+</body>
+</html>
